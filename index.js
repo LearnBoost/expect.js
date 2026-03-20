@@ -895,6 +895,11 @@
       // equivalence is determined by ==.
     } else if (typeof actual != 'object' && typeof expected != 'object') {
       return actual == expected;
+    // 7.3b. If only one value is a primitive, they cannot be equal.
+    // In ES6, Object.keys() works on primitives (e.g., Object.keys('a') => ['0']),
+    // which causes objEquiv to incorrectly match primitives against arrays/objects.
+    } else if (typeof actual != 'object' || typeof expected != 'object') {
+      return false;
     // If both are regular expression use the special `regExpEquiv` method
     // to determine equivalence.
     } else if (isRegExp(actual) && isRegExp(expected)) {
